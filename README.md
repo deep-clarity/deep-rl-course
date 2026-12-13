@@ -6,9 +6,9 @@ Every lesson has a live run: a real agent, trained by the lesson's own code. The
 
 ## Lessons
 
-| # | Lesson | Folder | Notebook |
-| --- | --- | --- | --- |
-| 1 | What Is Reinforcement Learning? | [`lesson-01-what-is-rl`](lesson-01-what-is-rl) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-01-what-is-rl/lesson01_what_is_rl.ipynb) |
+| # | Lesson | Video | Folder | Notebook |
+| --- | --- | --- | --- | --- |
+| 1 | What Is Reinforcement Learning? | [English](https://youtu.be/J0gNXQNzBgA) | [`lesson-01-what-is-rl`](lesson-01-what-is-rl) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-01-what-is-rl/lesson01_what_is_rl.ipynb) |
 
 ## Run it
 
