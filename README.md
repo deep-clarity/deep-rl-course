@@ -48,16 +48,48 @@ The code is split so each file does one job. The world and the agents know nothi
 
 ### How the pictures work
 
-A route is just the list of cells the robot stood on, like `[(0, 6), (1, 6), (2, 6), ...]`. The notebook records it while training, with a small `record()` function that only calls `reset`, `step`, `act` and `learn`. Then it hands the list to `viz.py`:
+A route is just the list of cells the robot stood on, like `[(0, 6), (1, 6), (2, 6), ...]`. A small `record()` function plays one episode and keeps that list. It only calls `reset`, `step`, `act` and `learn`, so it doesn't change how the agent learns. Then the list goes to `viz.py`.
+
+Here is a complete example you can paste into one Colab cell. It trains the robot (seed 0, as in the video) and draws everything:
 
 ```python
+!git clone -q https://github.com/deep-clarity/deep-rl-course.git
+%cd deep-rl-course/lesson-01-what-is-rl
+
+import matplotlib.pyplot as plt
+from IPython.display import HTML, display
+from warehouse import Warehouse
+from agents import LearningAgent
 import viz
-viz.draw_world(env)                          # the floor
-viz.draw_route(env, cells)                   # one episode
-viz.draw_policy(env, agent.score)            # best move in each cell
-viz.animate_routes(env, routes, titles)      # the route changing, episode by episode
-viz.animate_walk(env, cells)                 # one episode, move by move
+
+def record(env, agent, learn=True):
+    """Play one episode and keep every cell the robot stood on."""
+    state = env.reset()
+    cells, total = [state], 0.0
+    while True:
+        a = agent.act(state)
+        n, r, term, trunc = env.step(a)
+        if learn: agent.learn(state, a, r, n, term)
+        cells.append(n); total += r; state = n
+        if term or trunc: return cells, total
+
+env, agent = Warehouse(), LearningAgent(Warehouse.cols, Warehouse.rows, seed=0)
+routes, titles = [], []
+for ep in range(300):
+    agent.explore = max(0.05, 1.0 - ep / 150)
+    cells, total = record(env, agent)
+    routes.append(cells); titles.append(f"episode {ep + 1}: return {total:+.1f}")
+agent.explore = 0.0
+cells, total = record(env, agent, learn=False)       # the test run
+
+viz.draw_world(env); plt.show()                       # the floor
+viz.draw_route(env, cells); plt.show()                # one episode
+viz.draw_policy(env, agent.score); plt.show()         # best move in each cell
+display(HTML(viz.animate_routes(env, routes[::5], titles[::5]).to_jshtml()))   # every 5th episode
+display(HTML(viz.animate_walk(env, cells).to_jshtml()))                       # the test run, move by move
 ```
+
+On your own computer, drop the first two lines and run it in Jupyter from the `lesson-01-what-is-rl` folder.
 
 You can delete `viz.py` and `train.py` still runs exactly the same.
 
