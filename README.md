@@ -12,9 +12,17 @@ Every lesson has a live run: a real agent, trained by the lesson's own code. The
 
 ## Run it
 
-On Google Colab: click "Open in Colab" above and run all cells.
+On Google Colab: click "Open in Colab" above and choose **Runtime → Run all**.
 
-On your own computer (Python 3.9 or newer):
+Or paste this into one Colab cell. In Colab, shell commands need `!` and `%cd`:
+
+```
+!git clone https://github.com/deep-clarity/deep-rl-course.git
+%cd deep-rl-course/lesson-01-what-is-rl
+!python train.py
+```
+
+On your own computer, in a terminal (Python 3.9 or newer):
 
 ```bash
 git clone https://github.com/deep-clarity/deep-rl-course.git
