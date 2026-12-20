@@ -9,6 +9,7 @@ Every lesson has a live run: a real agent, trained by the lesson's own code. The
 | # | Lesson | Video | Folder | Notebook |
 | --- | --- | --- | --- | --- |
 | 1 | What Is Reinforcement Learning? | [English](https://youtu.be/J0gNXQNzBgA) · [Arabic](https://www.youtube.com/watch?v=m9TDeosMX2Y) | [`lesson-01-what-is-rl`](lesson-01-what-is-rl) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-01-what-is-rl/lesson01_what_is_rl.ipynb) |
+| 2 | Explore or Exploit? The Multi-Armed Bandit | Arabic: link added after upload | [`lesson-02-explore-exploit`](lesson-02-explore-exploit) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-02-explore-exploit/lesson02_explore_exploit.ipynb) |
 
 ## Run it
 
@@ -33,6 +34,8 @@ python train.py
 ```
 
 Lesson 1 runs in about a second on a laptop CPU.
+
+For lesson 2, use `cd lesson-02-explore-exploit`, then `python record.py` (the teaching night, under a second) and `python train.py` (2,000 Episodes per Strategy, about a minute on a laptop CPU). Lesson 2 needs only NumPy.
 
 ## Lesson 1 files
 
@@ -102,6 +105,26 @@ The policy the agent built from its own experience. Nobody drew these arrows:
 ![Policy](lesson-01-what-is-rl/images/policy.png)
 
 The animations play inside the notebook.
+
+## Lesson 2 files
+
+Five coffee machines, 1,000 orders, and a rating for the chosen cup only. Three Strategies learn the same way and differ only in how they choose. The folder's own [README](lesson-02-explore-exploit/README.md) walks through one order in the code, the UCB equation at cup 20, and a change to try.
+
+| File | Job |
+| --- | --- |
+| `coffee.py` | The world. A Bandit with one State and five Actions: each machine has a hidden mean, and ratings are noisy and clipped to 0–10. |
+| `agents.py` | Greedy, epsilon-greedy (epsilon = 0.1) and UCB (c = 2). All three share `learn`: `Q += (score - Q) / N`. |
+| `train.py` | `run_shift` plays one Episode of 1,000 cups. `main` compares the Strategies over 2,000 independent Episodes. |
+| `record.py` | Replays the teaching night from the video (seed 1) and saves every decision to `live_run.json`. |
+| `lesson02_explore_exploit.ipynb` | Runs all of it and prints every number used in the video. |
+
+Results of `python train.py` (machine 4 chosen in more than 50 of the final 100 cups):
+
+| Strategy | Episodes | Mean Regret |
+| --- | ---: | ---: |
+| Greedy | 1,488 / 2,000 | 354 |
+| Epsilon-greedy | 1,981 / 2,000 | 277 |
+| UCB | 1,985 / 2,000 | 75 |
 
 ## License
 
