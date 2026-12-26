@@ -2,7 +2,7 @@
 
 Code for the **Deep Clarity** course on deep reinforcement learning, in English on Deep Clarity and in Arabic on Deep Clarity بالعربي.
 
-Every lesson has a live run: a real agent, trained by the lesson's own code. The animations in the videos are drawn from recordings of these runs, so the numbers you see on screen are the numbers this code prints.
+Every lesson has a live run: a real agent running the lesson’s code. The animations in the videos are drawn from recordings of these runs, so the numbers you see on screen are the numbers this code prints.
 
 ## Lessons
 
@@ -10,6 +10,7 @@ Every lesson has a live run: a real agent, trained by the lesson's own code. The
 | --- | --- | --- | --- | --- |
 | 1 | What Is Reinforcement Learning? | [English](https://youtu.be/J0gNXQNzBgA) · [Arabic](https://www.youtube.com/watch?v=m9TDeosMX2Y) | [`lesson-01-what-is-rl`](lesson-01-what-is-rl) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-01-what-is-rl/lesson01_what_is_rl.ipynb) |
 | 2 | Explore or Exploit? The Multi-Armed Bandit | Arabic: link added after upload | [`lesson-02-explore-exploit`](lesson-02-explore-exploit) | [Open in Colab](https://colab.research.google.com/github/deep-clarity/deep-rl-course/blob/main/lesson-02-explore-exploit/lesson02_explore_exploit.ipynb) |
+| 3 | Markov Decision Processes | Arabic video pending | [`lesson-03-mdp`](lesson-03-mdp) | Python scripts |
 
 ## Run it
 
@@ -125,6 +126,10 @@ Results of `python train.py` (machine 4 chosen in more than 50 of the final 100 
 | Greedy | 1,488 / 2,000 | 354 |
 | Epsilon-greedy | 1,981 / 2,000 | 277 |
 | UCB | 1,985 / 2,000 | 75 |
+
+## Lesson 3 files
+
+In [`lesson-03-mdp`](lesson-03-mdp), run `python mdp.py` to inspect the transition probabilities, then `python simulate.py` to compare two hand-written Policies. Changing a single arrow at (5, 5) reduces oil entries from 162 to zero in 1,000 Episodes with seed 0. Run `python record.py` to replay the routes and `python markov_check.py` to test whether position alone is enough to describe the State.
 
 ## License
 
